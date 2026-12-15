@@ -10,7 +10,7 @@ export default defineConfig({
   use: {
     baseURL: 'https://www.saucedemo.com/',
     channel: 'chrome',
-    headless: false,
+    headless: true,
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },
