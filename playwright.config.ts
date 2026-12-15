@@ -4,7 +4,16 @@ export default defineConfig({
   testDir: './tests',
 
   fullyParallel: true,
-
+// Retries based on execution environment
+//   retries	Playwright configuration option that controls retry attempts.
+// process	Node.js global object that provides information about the running process.
+// env	Contains environment variables.
+// CI	Environment variable that identifies whether execution is happening in CI/CD.
+// ?	Means IF the condition is true.
+// 2	Number of retries if CI is true.
+// :	Means ELSE.
+// 1	Number of retries if CI is false.
+  retries: process.env.CI ? 2 : 1,
   reporter: 'html',
 
   use: {
