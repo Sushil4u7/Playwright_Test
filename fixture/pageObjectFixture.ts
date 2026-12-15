@@ -69,6 +69,6 @@ export const test = base.extend<myFixture>({
     cartpage: async ({page}, use) => {
         await use(new cartPage(page));
     }
-
+// test demo
 })
 export {expect} from '@playwright/test'
