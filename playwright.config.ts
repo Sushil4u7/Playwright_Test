@@ -55,7 +55,12 @@ export default defineConfig({
 
   retries: process.env.CI ? 2 : 1,
 
-  reporter: 'html',
+
+  reporter: [
+    ['list'],
+    ['allure-playwright']
+  ],
+
 
   use: {
     baseURL: 'https://www.saucedemo.com/',
