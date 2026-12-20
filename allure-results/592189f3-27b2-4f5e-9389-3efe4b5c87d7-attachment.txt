@@ -1,0 +1,3 @@
+https://qa.example.com
+qa_user
+qa_password

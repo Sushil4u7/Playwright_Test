@@ -55,7 +55,7 @@ export default defineConfig({
 
   retries: process.env.CI ? 2 : 1,
 
-
+workers: process.env.CI ? 2:4,
   reporter: [
     ['list'],
     ['allure-playwright']

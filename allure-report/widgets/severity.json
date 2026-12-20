@@ -1,0 +1,1 @@
+[{"uid":"c79d30f1c44dc054","name":"validateLogin","time":{"start":1797424416150,"stop":1797424421907,"duration":5757},"status":"passed","severity":"normal"},{"uid":"c3fd592b523e00b","name":"ValidateAddToCart","time":{"start":1797424423077,"stop":1797424428657,"duration":5580},"status":"failed","severity":"normal"}]
