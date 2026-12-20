@@ -2,6 +2,10 @@
 pipeline {
     agent any
 
+    environment {
+        CI = 'true'
+    }
+
     stages {
         stage('Checkout') {
             steps {
@@ -15,12 +19,6 @@ pipeline {
             }
         }
 
-        stage('Install Browsers') {
-            steps {
-                bat 'npx playwright install chromium'
-            }
-        }
-
         stage('Run Tests') {
             steps {
                 bat 'npx playwright test'
@@ -29,9 +27,30 @@ pipeline {
     }
 
     post {
+        success {
+            emailext(
+                to: 'learning2023now@gmail.com',
+                subject: "SUCCESS: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                body: """Playwright tests passed successfully.
+Build URL: ${env.BUILD_URL}"""
+            )
+        }
+
+        failure {
+            emailext(
+                to: 'learning2023now@gmail.com',
+                subject: "FAILED: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                body: """Playwright tests failed.
+Please check Jenkins Console Output.
+Build URL: ${env.BUILD_URL}"""
+            )
+        }
+
         always {
-            allure includeProperties: false,
-                   results: [[path: 'allure-results']]
+            allure(
+                includeProperties: false,
+                results: [[path: 'allure-results']]
+            )
         }
     }
 }
