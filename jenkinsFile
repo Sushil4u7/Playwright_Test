@@ -48,6 +48,7 @@ Build URL: ${env.BUILD_URL}"""
 
         always {
             allure(
+            commandline: 'allure',
                 includeProperties: false,
                 results: [[path: 'allure-results']]
             )
