@@ -53,14 +53,17 @@ export default defineConfig({
 
   fullyParallel: true,
 
+  // Retries based on execution environment
   retries: process.env.CI ? 2 : 1,
 
-workers: process.env.CI ? 2:4,
+  // Workers based on execution environment
+  workers: process.env.CI ? 2 : 4,
+
+  // Test reporters
   reporter: [
     ['list'],
-    ['allure-playwright']
+    ['allure-playwright'],
   ],
-
 
   use: {
     baseURL: 'https://www.saucedemo.com/',
@@ -70,11 +73,13 @@ workers: process.env.CI ? 2:4,
     screenshot: 'only-on-failure',
   },
 
+  // Use installed Google Chrome
   projects: [
     {
-      name: 'chromium',
+      name: 'chrome',
       use: {
         browserName: 'chromium',
+        channel: 'chrome',
       },
     },
   ],
